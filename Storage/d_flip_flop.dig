@@ -11,7 +11,7 @@
     <visualElement>
       <elementName>d_latch.dig</elementName>
       <elementAttributes/>
-      <pos x="720" y="220"/>
+      <pos x="760" y="220"/>
     </visualElement>
     <visualElement>
       <elementName>In</elementName>
@@ -81,7 +81,17 @@
           <string>Q</string>
         </entry>
       </elementAttributes>
-      <pos x="880" y="240"/>
+      <pos x="920" y="240"/>
+    </visualElement>
+    <visualElement>
+      <elementName>In</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>CLR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="240" y="480"/>
     </visualElement>
   </visualElements>
   <wires>
@@ -98,12 +108,12 @@
       <p2 x="340" y="240"/>
     </wire>
     <wire>
-      <p1 x="780" y="240"/>
-      <p2 x="820" y="240"/>
+      <p1 x="820" y="240"/>
+      <p2 x="860" y="240"/>
     </wire>
     <wire>
       <p1 x="700" y="240"/>
-      <p2 x="720" y="240"/>
+      <p2 x="760" y="240"/>
     </wire>
     <wire>
       <p1 x="520" y="240"/>
@@ -114,12 +124,20 @@
       <p2 x="280" y="240"/>
     </wire>
     <wire>
-      <p1 x="820" y="240"/>
-      <p2 x="880" y="240"/>
+      <p1 x="860" y="240"/>
+      <p2 x="920" y="240"/>
     </wire>
     <wire>
       <p1 x="240" y="160"/>
       <p2 x="320" y="160"/>
+    </wire>
+    <wire>
+      <p1 x="240" y="480"/>
+      <p2 x="560" y="480"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="480"/>
+      <p2 x="740" y="480"/>
     </wire>
     <wire>
       <p1 x="380" y="180"/>
@@ -128,6 +146,14 @@
     <wire>
       <p1 x="400" y="260"/>
       <p2 x="420" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="560" y="260"/>
+      <p2 x="600" y="260"/>
+    </wire>
+    <wire>
+      <p1 x="740" y="260"/>
+      <p2 x="760" y="260"/>
     </wire>
     <wire>
       <p1 x="240" y="420"/>
@@ -147,7 +173,7 @@
     </wire>
     <wire>
       <p1 x="300" y="360"/>
-      <p2 x="820" y="360"/>
+      <p2 x="860" y="360"/>
     </wire>
     <wire>
       <p1 x="300" y="280"/>
@@ -155,7 +181,7 @@
     </wire>
     <wire>
       <p1 x="680" y="220"/>
-      <p2 x="720" y="220"/>
+      <p2 x="760" y="220"/>
     </wire>
     <wire>
       <p1 x="420" y="220"/>
@@ -170,6 +196,10 @@
       <p2 x="560" y="220"/>
     </wire>
     <wire>
+      <p1 x="560" y="260"/>
+      <p2 x="560" y="480"/>
+    </wire>
+    <wire>
       <p1 x="260" y="200"/>
       <p2 x="260" y="240"/>
     </wire>
@@ -178,8 +208,8 @@
       <p2 x="420" y="260"/>
     </wire>
     <wire>
-      <p1 x="820" y="240"/>
-      <p2 x="820" y="360"/>
+      <p1 x="740" y="260"/>
+      <p2 x="740" y="480"/>
     </wire>
     <wire>
       <p1 x="680" y="220"/>
@@ -194,12 +224,16 @@
       <p2 x="520" y="280"/>
     </wire>
     <wire>
-      <p1 x="300" y="280"/>
-      <p2 x="300" y="360"/>
-    </wire>
-    <wire>
       <p1 x="700" y="240"/>
       <p2 x="700" y="420"/>
+    </wire>
+    <wire>
+      <p1 x="860" y="240"/>
+      <p2 x="860" y="360"/>
+    </wire>
+    <wire>
+      <p1 x="300" y="280"/>
+      <p2 x="300" y="360"/>
     </wire>
   </wires>
   <measurementOrdering/>
