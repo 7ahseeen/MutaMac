@@ -42,12 +42,12 @@
       <elementName>Clock</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>MASTER CLK</string>
-        </entry>
-        <entry>
           <string>runRealTime</string>
           <boolean>true</boolean>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>MASTER CLK</string>
         </entry>
       </elementAttributes>
       <pos x="120" y="300"/>
@@ -90,16 +90,16 @@
           <int>8</int>
         </entry>
         <entry>
+          <string>isProgramMemory</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
           <string>Bits</string>
           <int>2</int>
         </entry>
         <entry>
           <string>lastDataFile</string>
           <file>C:\Users\B1804\Documents\MutaMac\data\sequenceA.txt</file>
-        </entry>
-        <entry>
-          <string>isProgramMemory</string>
-          <boolean>true</boolean>
         </entry>
         <entry>
           <string>autoReload</string>
@@ -116,16 +116,16 @@
           <int>8</int>
         </entry>
         <entry>
+          <string>isProgramMemory</string>
+          <boolean>true</boolean>
+        </entry>
+        <entry>
           <string>Bits</string>
           <int>2</int>
         </entry>
         <entry>
           <string>lastDataFile</string>
           <file>C:\Users\B1804\Documents\MutaMac\data\sequenceB.txt</file>
-        </entry>
-        <entry>
-          <string>isProgramMemory</string>
-          <boolean>true</boolean>
         </entry>
         <entry>
           <string>autoReload</string>
