@@ -300,15 +300,16 @@
       </elementAttributes>
       <pos x="-40" y="580"/>
     </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes/>
+      <pos x="0" y="160"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
-      <p1 x="-40" y="480"/>
-      <p2 x="0" y="480"/>
-    </wire>
-    <wire>
       <p1 x="0" y="160"/>
-      <p2 x="60" y="160"/>
+      <p2 x="220" y="160"/>
     </wire>
     <wire>
       <p1 x="520" y="160"/>
@@ -329,10 +330,6 @@
     <wire>
       <p1 x="220" y="160"/>
       <p2 x="360" y="160"/>
-    </wire>
-    <wire>
-      <p1 x="60" y="160"/>
-      <p2 x="220" y="160"/>
     </wire>
     <wire>
       <p1 x="680" y="160"/>
@@ -397,6 +394,10 @@
     <wire>
       <p1 x="1200" y="320"/>
       <p2 x="1220" y="320"/>
+    </wire>
+    <wire>
+      <p1 x="-40" y="480"/>
+      <p2 x="40" y="480"/>
     </wire>
     <wire>
       <p1 x="80" y="260"/>
@@ -591,7 +592,7 @@
       <p2 x="260" y="280"/>
     </wire>
     <wire>
-      <p1 x="60" y="280"/>
+      <p1 x="40" y="280"/>
       <p2 x="100" y="280"/>
     </wire>
     <wire>
@@ -625,10 +626,6 @@
     <wire>
       <p1 x="1280" y="300"/>
       <p2 x="1300" y="300"/>
-    </wire>
-    <wire>
-      <p1 x="0" y="160"/>
-      <p2 x="0" y="480"/>
     </wire>
     <wire>
       <p1 x="520" y="160"/>
@@ -735,6 +732,10 @@
       <p2 x="360" y="280"/>
     </wire>
     <wire>
+      <p1 x="40" y="280"/>
+      <p2 x="40" y="480"/>
+    </wire>
+    <wire>
       <p1 x="240" y="200"/>
       <p2 x="240" y="260"/>
     </wire>
@@ -805,10 +806,6 @@
     <wire>
       <p1 x="380" y="340"/>
       <p2 x="380" y="580"/>
-    </wire>
-    <wire>
-      <p1 x="60" y="160"/>
-      <p2 x="60" y="280"/>
     </wire>
     <wire>
       <p1 x="60" y="320"/>
