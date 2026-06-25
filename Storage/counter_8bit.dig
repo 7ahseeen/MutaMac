@@ -149,11 +149,6 @@
       <pos x="1260" y="200"/>
     </visualElement>
     <visualElement>
-      <elementName>Const</elementName>
-      <elementAttributes/>
-      <pos x="-80" y="160"/>
-    </visualElement>
-    <visualElement>
       <elementName>Out</elementName>
       <elementAttributes>
         <entry>
@@ -310,6 +305,11 @@
       </elementAttributes>
       <pos x="-40" y="580"/>
     </visualElement>
+    <visualElement>
+      <elementName>Const</elementName>
+      <elementAttributes/>
+      <pos x="0" y="160"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -317,7 +317,7 @@
       <p2 x="0" y="480"/>
     </wire>
     <wire>
-      <p1 x="-80" y="160"/>
+      <p1 x="0" y="160"/>
       <p2 x="60" y="160"/>
     </wire>
     <wire>
