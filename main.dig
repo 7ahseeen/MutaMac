@@ -49,6 +49,10 @@
           <string>Label</string>
           <string>MASTER CLK</string>
         </entry>
+        <entry>
+          <string>Frequency</string>
+          <int>5</int>
+        </entry>
       </elementAttributes>
       <pos x="-20" y="300"/>
     </visualElement>
@@ -102,6 +106,10 @@
           <file>C:\Users\B1804\Documents\MutaMac\data\sequenceA.txt</file>
         </entry>
         <entry>
+          <string>intFormat</string>
+          <intFormat>hex</intFormat>
+        </entry>
+        <entry>
           <string>autoReload</string>
           <boolean>true</boolean>
         </entry>
@@ -128,6 +136,10 @@
           <file>C:\Users\B1804\Documents\MutaMac\data\sequenceB.txt</file>
         </entry>
         <entry>
+          <string>intFormat</string>
+          <intFormat>hex</intFormat>
+        </entry>
+        <entry>
           <string>autoReload</string>
           <boolean>true</boolean>
         </entry>
@@ -137,7 +149,7 @@
     <visualElement>
       <elementName>Const</elementName>
       <elementAttributes/>
-      <pos x="700" y="680"/>
+      <pos x="680" y="680"/>
     </visualElement>
     <visualElement>
       <elementName>comparator_2bit.dig</elementName>
@@ -212,16 +224,6 @@
       <pos x="1040" y="520"/>
     </visualElement>
     <visualElement>
-      <elementName>Not</elementName>
-      <elementAttributes>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="3"/>
-        </entry>
-      </elementAttributes>
-      <pos x="60" y="340"/>
-    </visualElement>
-    <visualElement>
       <elementName>And</elementName>
       <elementAttributes>
         <entry>
@@ -248,11 +250,6 @@
         </entry>
       </elementAttributes>
       <pos x="100" y="220"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Not</elementName>
-      <elementAttributes/>
-      <pos x="560" y="280"/>
     </visualElement>
     <visualElement>
       <elementName>LED</elementName>
@@ -354,12 +351,8 @@
       <p2 x="420" y="280"/>
     </wire>
     <wire>
-      <p1 x="600" y="280"/>
-      <p2 x="680" y="280"/>
-    </wire>
-    <wire>
       <p1 x="420" y="280"/>
-      <p2 x="560" y="280"/>
+      <p2 x="680" y="280"/>
     </wire>
     <wire>
       <p1 x="260" y="600"/>
@@ -452,6 +445,10 @@
     <wire>
       <p1 x="780" y="680"/>
       <p2 x="820" y="680"/>
+    </wire>
+    <wire>
+      <p1 x="680" y="680"/>
+      <p2 x="700" y="680"/>
     </wire>
     <wire>
       <p1 x="-20" y="300"/>
@@ -662,12 +659,8 @@
       <p2 x="440" y="720"/>
     </wire>
     <wire>
-      <p1 x="60" y="380"/>
-      <p2 x="60" y="400"/>
-    </wire>
-    <wire>
       <p1 x="60" y="220"/>
-      <p2 x="60" y="340"/>
+      <p2 x="60" y="400"/>
     </wire>
     <wire>
       <p1 x="60" y="400"/>
