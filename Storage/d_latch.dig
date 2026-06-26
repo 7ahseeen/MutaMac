@@ -102,6 +102,11 @@
       </elementAttributes>
       <pos x="140" y="480"/>
     </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="180" y="480"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -118,6 +123,10 @@
     </wire>
     <wire>
       <p1 x="140" y="480"/>
+      <p2 x="180" y="480"/>
+    </wire>
+    <wire>
+      <p1 x="220" y="480"/>
       <p2 x="440" y="480"/>
     </wire>
     <wire>
