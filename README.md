@@ -1,10 +1,12 @@
-# 🧬 MutaMac: Gate-Level Hardware DNA Mutation Scanner
+# MutaMac
 
-A high-performance, edge-triggered hardware accelerator designed from scratch using fundamental logic gates to perform real-time, comparative genetic sequencing. By eliminating software abstraction layers, compilation runtimes, and high-level arithmetic units, **MutaMac** streams raw genomic text files directly through an array of synchronized hardware components to detect, count, and isolate structural nucleotide variations (mutations).
+A DNA mismatch counter built from logic gates.
+
+MutaMac compares a reference sequence with a variant sequence, one nucleotide at a time, and shows the number of mismatches on a two-digit hexadecimal display. It is built in the [Digital](https://github.com/hneemann/Digital) logic simulator from basic gates, latches and flip-flops, without hardware description languages or ready-made counters. The project explores how a small piece of sequence comparison can be expressed directly in hardware.
 
 ---
 
-## 🎮 Project Showcase & Video Trailer
+## Project Showcase & Video Trailer
 
 <div align="center">
   <table border="0" cellpadding="0" cellspacing="0" style="border: 1px solid #2a2e38; border-radius: 8px; background-color: #0b0e14; width: 100%; max-width: 850px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
@@ -31,7 +33,7 @@ https://github.com/user-attachments/assets/c9074b4e-7fc5-43d9-ba5b-8b89e462f9ed
 
 ---
 
-## 📝 Introduction
+## Introduction
 
 Modern bioinformatics heavily relies on software alignment algorithms (like Smith-Waterman or Needleman-Wunsch) executing on top of generalized CPU architectures. While highly flexible, these abstractions introduce massive processing overheads via instruction fetching, caching delays, and branch mispredictions. 
 
@@ -39,49 +41,60 @@ Modern bioinformatics heavily relies on software alignment algorithms (like Smit
 
 Designed to sit at the exact intersection of Digital Logic Design and Bioinformatics Engineering, MutaMac implements a specialized Application-Specific Integrated Circuit (ASIC) architecture optimized purely for stream-based variant scanning. By implementing state machines, parallel comparators, and carry chains wire-by-wire out of fundamental logic gates, the platform achieves execution times bounded purely by the gate propagation delay of the physical hardware clock cycles.
 
----
+## How it works
 
-## 🚀 Key Features
+Two ROMs hold the reference sequence (A) and the variant sequence (B) as 8-bit ASCII characters (`A`, `C`, `G`, `T`). An 8-bit address counter steps through both ROMs together.
 
-* **Zero-Abstraction Data Path:** Built strictly out of primitive discrete components (NAND, NOR, XOR, AND, NOT). No high-level hardware description language compilers or pre-packaged black boxes.
-* **Direct ASCII Character Ingestion:** Standard 8-bit ASCII characters (`A`, `C`, `G`, `T`) are loaded, memory-mapped, and evaluated natively as raw string streams, bypassing the need for an intermediate decimal-encoding layer.
-* **Cycle-Accurate Synchronous Design:** Every execution phase is fully synchronized with a central Master Clock distribution line, guaranteeing absolute immunity against dangerous timing race conditions or propagation delay "glitch sparks."
-* **Persistent Boundary Protection:** Employs an integrated 8-input boundary detection matrix that permanently freezes execution cycles precisely at sequence index `255` ($0xFF$), ensuring deterministic termination without logic oscillation or state crashes.
-* **Real-Time Visual Telemetry:** Drives dual hexadecimal 7-segment hardware display boards to output accurate, updated variation counts instantly during runtime simulation.
+1. A bank of eight XOR gates compares the two bytes bit by bit. An OR gate combines the results into one `Miss` signal that is high when the characters differ.
+2. A D flip-flop samples that signal on the clock edge, which prevents short propagation glitches from being counted as mutations.
+3. A second 8-bit counter increments on every mismatch, and its value drives the hexadecimal display.
+4. When the address reaches 255, an 8-input AND gate stops the clock through the control latch, so the run ends cleanly.
 
----
+## Features
 
-## 🎯 Architecture Overview & Flow
+- Built from the core, only from NAND, NOR, XOR, AND, OR and NOT gates, and bus and clock
+- Reads characters directly as ASCII, with no separate encoding step
+- Fully synchronous design driven by one master clock
+- Start, stop and reset controls
+- Live mismatch count on a dual 7-segment display
 
-MutaMac is implemented inside the **Digital** logic simulation framework. It operates by fetching parallel byte streams from twin non-volatile memories (ROM arrays holding Reference Sequence A and Variant Sequence B) encoded as literal standard 8-bit ASCII characters. 
+## Requirements
 
-A master control unit manages the clock distribution loop, driving an indexing address counter through $256$ continuous memory addresses. As the memory bytes dump simultaneously into a custom parallel bitwise comparison array, structural differences drive a specialized synchronous sampling filter. The final mutation tally is automatically decoded and presented on a clean dual-hexadecimal visual telemetry board, halting execution precisely at address boundary `255` ($0xFF$) to prevent overflow.
+- Java 8 or later
+- The [Digital](https://github.com/hneemann/Digital) simulator by H. Schweiger
 
----
+## Usage
 
-## 📂 Repository Directory Tree
-
-The project file layout is meticulously partitioned across thematic structural directories to keep subcircuit dependencies modular and cleanly isolated:
-
-```text
-MutaMac/
-├── main.dig                      # Top-level schematic assembly and interconnect matrix
-├── README.md                     # Comprehensive technical documentation
-├── Arithmetic/
-│   └── fullAdder.dig             # Gate-level 1-bit full adder primitive
-├── Control/
-│   ├── controlUnit.dig           # Bi-stable SR latch clock management block
-│   └── nuccDiff.dig              # 8-bit parallel bitwise XOR matching array
-├── Storage/
-│   ├── counter_8bit.dig          # 8-bit synchronous look-ahead cascade counter
-│   ├── d_flip_flop.dig           # Edge-triggered master-slave D-FF with synchronous enable
-│   └── d_latch.dig               # Gated NAND-logic transparent D-latch with active-low clear
-└── data/
-    ├── seqA.txt                  # Reference sequence data file (8-bit ASCII space-separated)
-    └── seqB.txt                  # Target sequence data file to test for mutations
+```bash
+git clone https://github.com/7ahseeen/MutaMac.git
+cd MutaMac
 ```
 
-## 🛠️ Complete Component Breakdown & Technical Specifications
+1. Put your sequences in `data/seqA.txt` (reference) and `data/seqB.txt` (variant). Write each character as 8-bit ASCII, separated by single spaces.
+2. Open `main.dig` in Digital (*File > Open*).
+3. Start the simulation, press **RESET**, then press **STA**.
+4. Watch the display count mismatches. The run stops by itself at address 255.
+
+## Repository layout
+
+```
+MutaMac/
+├── main.dig                top-level circuit
+├── Arithmetic/
+│   └── fullAdder.dig       1-bit full adder
+├── Control/
+│   ├── controlUnit.dig     start/stop SR latch built from NOR gates
+│   └── nuccDiff.dig        8-bit XOR comparator with OR reduction
+├── Storage/
+│   ├── counter_8bit.dig    8-bit synchronous counter
+│   ├── d_flip_flop.dig     master-slave D flip-flop
+│   └── d_latch.dig         D latch from NAND gates, with active-low clear
+└── data/
+    ├── seqA.txt            reference sequence
+    └── seqB.txt            variant sequence
+```
+
+## Component Breakdown & Technical Specifications
 
 ### 1. Main System Core (`main.dig`)
 The top-level coordination fabric. It routes power, links the synchronous buses, and hooks up user inputs (`STA` for Start, `RESET`, and the physical hardware `MASTER CLK` source).
@@ -121,7 +134,8 @@ The low-level state-retention foundation is built layer-by-layer up from fundame
 * **`d_flip_flop.dig`:** Combines two distinct transparent `d_latch` units linked together in a traditional Master-Slave configuration with an explicit inverter positioned along the `CLK` distribution wire. This ensures that the master stage samples data strictly during one half of the clock phase, while the slave stage latches and holds that value steady for the output during the opposite clock edge, delivering precise edge-triggered synchronization.
 <img width="1359" height="768" alt="Screenshot 2026-07-16 143417" src="https://github.com/user-attachments/assets/ec36b8d3-b97e-4310-b199-c5a7acbc15e9" />
 
-## 🏎️ Interconnect Routing & Signal Path Matrix
+
+## Interconnect Routing & Signal Path Matrix
 
 To replicate this architectural build exactly or trace the execution flow during testing, refer to the global system bus mapping table outlined below:
 
@@ -139,24 +153,12 @@ To replicate this architectural build exactly or trace the execution flow during
 | **`Control/nuccDiff`** | Mismatch Detected | Sampling `Storage/d_flip_flop` | `D` Data Input | 1-Bit | Signals that the characters scanned at the current index are unequal. |
 | **Mutation Counter** | Tally Bits $Q_0 \dots Q_7$ | Telemetry Output Panel | Dual Hex 7-Seg Panel | 8-Bit | Drives real-time hexadecimal counter outputs directly on screen. |
 
-## 💻 System Requirements
+## Limitations
 
-To open, run, or modify the schematics within this project, you need:
+- Compares at most 256 positions, because the address counter is 8 bits wide
+- Compares position by position, so it detects substitutions but not insertions or deletions
+- Runs in simulation only; it has not been built as physical hardware
 
-* **Java Runtime Environment (JRE):** Version 8 or higher.
-* **Digital Logic Simulator:** Developed by H. Schweiger. You can download the latest open-source compilation JAR file directly from its [GitHub Repository](https://github.com/hneemann/Digital).
+## Author
 
-## ⚡ Setup, Installation, and Execution Instructions
-
-1. **Clone the Repository:** Pull this project down onto your system locally:
-   ```bash
-   git clone [https://github.com/yourusername/MutaMac.git](https://github.com/yourusername/MutaMac.git)
-   cd MutaMac
-   ```
-3. **Load the Top-Level Core:** Launch the **Digital** application, click on **File -> Open**, navigate to the root folder, and select `main.dig`.
-
-4. **Prepare Genomic Stream Inputs:** Save your desired character patterns inside `data/seqA.txt` and `data/seqB.txt`. Ensure letters are separated by standard single spaces.
-
-5. **Run the Simulation:** * Click the green **Start Simulation** play arrow button on the toolbar menu.
-   * Press the manual canvas **RESET** button component to assert clean inputs across all internal state registers.
-   * Click **STA** to launch execution. Watch the dual-hex screen update dynamically as it flags, counts, and halts natively at index `255` with absolute precision!
+7ahseeen
